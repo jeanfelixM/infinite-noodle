@@ -1,0 +1,4 @@
+Control: Lean 4.33.1 Init -- Nat.mod alone, no Mathlib or project imports.
+5479232ec76cc436527c1a1058e9d3f313ff29d120e09c1a01cd179d30de82e3  nat-mod.ndjson
+uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'
+Exit status 1

@@ -1,0 +1,147 @@
+\section{Bounding the total sibling variance}\label{sec:route}
+
+On the same cube \(C\), let \(\xi^j\) reverse the sign at \(j\) and
+write \(G_j(\xi)=v(\xi^j)\). For a nonempty finite set \(B\subseteq I\)
+put
+\[
+ \overline G_B(\xi)=|B|^{-1}\sum_{j\in B}G_j(\xi),\qquad
+ V(\xi,B)=\sum_{j\in B}|G_j(\xi)-\overline G_B(\xi)|^2 .
+\]
+Set \(V(\xi,\varnothing)=0\). Denote by \(C_h=C_h(\xi)\) the ordered
+set of child openings of \(h\). Here and below a sum over parents
+\(h\) uses only chords \((h,c_h)\) contained in \(I\). Define
+\begin{equation}\label{eq:AW}
+ \WW(v)=\E\sum_h V(\xi,C_h),\qquad
+ \A(v)=\sum_{i,i+1\in I}\norm{v-v\circ\tau_{i,i+1}}^2=2E_0(v).
+\end{equation}
+The equality follows by exchanging the two mixed orientations.
+This section proves the following bound.
+\begin{lemma}\label{lem:sibling}
+Uniformly in the cube, \(\WW(v)\le c\,\DD(v)\).
+\end{lemma}
+
+\subsection{Exchanging an opening with a closing below it}
+
+For each \(a\in C_h\), let \(\lambda_a(z)=w_{F_a}(z)\), with \(F_a\)
+the child forest of \(a\). Define
+\[
+ U(v)=\E\sum_h\sum_{a\in C_h}\ \sum_{z}
+         \lambda_a(z)|v(\xi)-v(\tau_{a,z}\xi)|^2 ,
+\]
+where \(z\) runs through closings in the subtree of \(a\), including
+\(c_a\). The transposition need not itself be an active switch. We claim
+\begin{equation}\label{eq:U}
+                              U(v)\le7926\,\DD(v).
+\end{equation}
+
+The terms \(z=c_a\) cost at most \(\DD(v)\) by the all-right path
+in \eqref{eq:prefix} and uniqueness of the parent. For any other term,
+\(z\) belongs to the subtree of a child \(b\) of \(a\), say the
+\((d+1)\)-st. Thus \(\lambda_a(z)\le p^{d+1}\lambda_b(z)\).
+In \(\nu=\tau_{b,z}\xi\) the opening \(a\) closes at \(b\), with
+\(d\) children, and stays a child of \(h\) with \(c_h\) unchanged.
+Indeed the word between \(b\) and \(c_h\), excluding the endpoints,
+was
+\[
+                        F_b\minus G\minus H ,
+\]
+where \(G\) lists the siblings after \(b\) in \(a\) and \(H\) the
+siblings after \(a\) in \(h\). Its new value is precisely \(Y\)
+of Lemma~\ref{lem:inverse}. Also
+\(\tau_{a,b}\nu=\tau_{a,z}\xi\), by the three signs at \(a,b,z\).
+
+Split the square via \(v(\nu)\), using
+\((x+y)^2\le(5/4)x^2+5y^2\).
+\begin{itemize}
+\item The first part, comparing \(\xi\) with \(\nu\), costs at most
+\((5/4)pU(v)=(5/6)U(v)\). In the sum for \(U\) use the term with
+parent \(a\), child \(b\), mark \(z\). This mapping is injective as
+the old parent of \(a\) is unique.
+\item In the second part fix \(\nu\) and its chord \(a\to b\).
+The parent \(h\), hence the forest \(Y\), is determined. A mark \(z\)
+recovers \(\xi=\tau_{b,z}\nu\). By Lemma~\ref{lem:inverse} the sum of
+the source weights \(\lambda_a(z)\) is at most \(264p^d\), where we
+used \(p^{d+1}\le p^d\). This costs at most \(5\cdot264\,\DD(v)\)
+in total.
+\end{itemize}
+All changes of variables here are regroupings of finite sums with
+equal mass per word. In particular, multiplicities of adaptive choices
+have been counted at the target. Moving \((5/6)U(v)\) to the left
+proves \eqref{eq:U}.
+
+\subsection{Changing the parent of a long list}
+
+Fix an integer \(k\ge1\). If \(h\) has at most \(2k\) children let
+\(H_h=C_h\), \(T_h=\varnothing\). Otherwise take the first \(2k\)
+for \(H_h\) and all children after the first \(k\) for \(T_h\).
+We have
+\begin{equation}\label{eq:split}
+      V(\xi,C_h)\le4V(\xi,H_h)+3V(\xi,T_h).
+\end{equation}
+For a long list let \(B,D\) be the first and second groups of \(k\).
+Using \(\overline G_{T_h}\) as a center, the cost on \(B\) is at most
+\[
+ V(\xi,B)+2k|\overline G_B-\overline G_D|^2
+             +2k|\overline G_D-\overline G_{T_h}|^2 .
+\]
+The first two terms are at most \(4V(\xi,H_h)\) by the variance formula
+for two equally sized groups. The last is at most \(2V(\xi,T_h)\)
+by Jensen's inequality.
+
+For \(H_h\) use \(G_h\) as center. If \(x\) is child \(d+1\), in
+\(\xi^x\) the opening \(h\) closes at \(x\) with \(d\) children.
+Exchanging the endpoints there gives \(\xi^h\). The target word
+and chord recover the source, whence
+\begin{equation}\label{eq:head}
+ \E\sum_h V(\xi,H_h)\le\sum_{d<2k}E_d(v)\le p^{-2k}\DD(v).
+\end{equation}
+
+For each long list choose \(a\) uniformly among the first \(k\)
+children. If \(a\) is childless take \(z=c_a\). Otherwise use only
+the closings in the subtree of its \emph{first} child \(a+1\).
+In both cases choose \(z\) proportionally to \(\lambda_a(z)\) on
+the indicated set. The normalizing mass is at least \(1/3\), by
+the first left step in \eqref{eq:prefix} and Lemma~\ref{lem:poly}
+in the nontrivial case. Thus the joint probability of \(a,z\)
+is at most \(3\lambda_a(z)/k\).
+
+Put \(\eta=\tau_{a,z}\xi\) and \(w=a+1\). Then \(h\) closes at \(a\)
+and \(w\) opens a chord closing at the old \(c_h\). Every member
+of \(T_h\) belongs to \(C_w(\eta)\). For childless \(a\) this follows
+from \(w=z\). Otherwise the interior of this new chord is
+\(Y\) of Lemma~\ref{lem:inverse}, with \(F=F_w\) from the old word,
+\(G\) the siblings after \(w\) in \(a\), and \(H\) the siblings after
+\(a\) in \(h\), including \(T_h\). In particular all these chords
+remain in the finite interval. Using \(\overline G_{C_w(\eta)}(\eta)\)
+as center gives
+\begin{equation}\label{eq:tail}
+ V(\xi,T_h)\le 2V(\eta,C_w(\eta))+
+                2\sum_{x\in T_h}|v(\xi^x)-v(\eta^x)|^2 .
+\end{equation}
+
+Average over the choices, sum over long lists and average over \(\xi\).
+To count the first term fix \(\eta,w\). Necessarily \(a=w-1\) and
+its mate in \(\eta\) is \(h\). The childless case has at most one
+inverse, of weight one before normalization. Otherwise each \(z\)
+recovers the source, and \(\lambda_a(z)\le\lambda_w(z)\) in that
+source by \eqref{eq:prefix}. The inverse bound is \(264\) for the
+fixed forest in \(w\). Thus the first term costs at most
+\(6\cdot265\,\WW(v)/k\).
+
+For the second term map \((\xi,h,a,z,x)\) to the term
+\((\xi^x,h,a,z)\) in \(U(v)\). Indeed in \(\xi^x\) the opening
+\(h\) closes at \(x\), retaining \(a\) as a child with the entire
+subtree of \(a\) unchanged. The transposition of \(a,z\) now gives
+\(\eta^x\). The map is injective because the closing of \(h\)
+recovers \(x\). This costs at most \(6U(v)/k\), with no factor
+depending on the tail length.
+
+Combining \eqref{eq:split}--\eqref{eq:tail} gives, with room in
+the constant,
+\[
+ \WW(v)\le 4p^{-2k}\DD(v)+\frac{30}{k}
+                \big(265\,\WW(v)+7926\,\DD(v)\big).
+\]
+Take \(k=7951>30\cdot265\) and absorb the term in \(\WW(v)\).
+All quantities are finite before absorption. This proves
+Lemma~\ref{lem:sibling}.

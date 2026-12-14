@@ -1,0 +1,248 @@
+\section{Smoothing on a finite cube}\label{sec:weight}
+Fix a row, \(I=I_N\) and a good exterior, so every assignment on
+the uniform cube \(C\) has all the required row properties. In this
+section and the next three, undecorated norms, probabilities and
+expectations refer to this cube unless indicated. We use the fixed
+number \(p=2/3\). For any function \(v\) on \(C\), put
+\begin{align}
+ E_d(v)&=\sum_{i<j\ \mathrm{in}\ I}\E\left[
+  \one_{\{i\to j,\ d\text{ children}\}}
+  |v(\xi)-v(\tau_{ij}\xi)|^2\right],\label{eq:Ed}\\
+ \DD(v)&=\sum_{d\ge0}p^d E_d(v).\label{eq:form}
+\end{align}
+The arrow denotes a genuine chord, with the opening at \(i\).
+The sums are finite. Throughout, \(c\) with or without a subscript
+may denote a finite absolute constant independent of \(I\) and the
+exterior.
+
+\begin{lemma}[Smoothing]\label{lem:smoothing}
+For each \(|f|\le1\) on \(C\) there is a function \(|v|\le1\) on \(C\)
+such that
+\[
+              \norm{f-v}^2+\DD(v)\le c\,\RR_C(f).
+\]
+\end{lemma}
+
+A direct sum of single-bit differences can count one variation
+many times, while a simultaneous refresh pays its variance just once.
+We first construct selections which see each individual exchange
+with the desired weight. The key estimate is a second moment bound
+for their sums of differences.
+
+\subsection{Selecting switches by colors}
+For counting purposes a proposal \(e=(i,j,d)\) specifies also the
+number \(d\) of primitive words in the strict interior. Use all
+proposals on \(I\) with \(0\le d\le |I|\). Include the rank test
+in the definition of activity for this proposal. For fixed endpoints
+at most one rank is active. On activity let \(R_e\) consist of the
+\(d\) immediate chords of \(W\) in \eqref{eq:pattern}. Let \(B_e\)
+be the two current chords on the four displayed sites.
+
+Independently color sites red with probability \(p\) and black
+otherwise. Only finitely many sites occur among all the tests on
+the finite cube, including the possible outer partners beyond \(I\).
+Select an active proposal if the opening of each chord in \(R_e\)
+is red and both endpoints of each chord in \(B_e\) are black.
+Conditional on the signs the selection probability on activity is
+\begin{equation}\label{eq:gamma}
+                   \gamma_e=\gamma_d=(1-p)^4p^d .
+\end{equation}
+Separate the proposals into two classes \(b\) according to left
+parity.
+
+\begin{lemma}\label{lem:orbit}
+With colors fixed, within one class the selected switches have disjoint
+exchanged sites and their set persists when any of them is toggled.
+On each finite orbit of the switches, conditional on that orbit the
+selected resolutions form a uniform cube.
+
+More generally, for two distinct proposals \(e,f\), let \(G_{ef}\)
+be the event of joint activity, disjoint exchanged sites and
+\[
+                  R_e\cap B_f=R_f\cap B_e=\varnothing .
+\]
+This event is invariant under
+both switches, which commute on it.
+\end{lemma}
+\begin{proof}
+Within one class a left exchanged site cannot be a right exchanged site
+because every exchange spans an odd distance. A peak with given left or
+right exchanged site is unique. Two valleys with a shared left site
+would put the right changed sibling of the shorter valley among the
+red chords of the longer. The argument for a shared right site is
+the reverse. A peak and valley cannot share a left site or share a
+right site because the signs differ.
+
+For any pair with disjoint exchanged sites that can be selected in a
+common coloring, toggle one. The other switch retains its two signs
+and all its red chords since only two black chords have changed.
+If it is a valley, any changed mate of its sites is still black.
+If it is a peak, its own chord persists. Among unchanged chords,
+only roots of the forests \(L,W,R\) in \eqref{eq:pattern} can change
+immediate parent. The roots in \(L,R\) have parents with black
+endpoints in both resolutions. The roots in \(W\) may move to a
+parent of arbitrary color, but each has a red opening and so cannot
+be the other selected peak.
+Thus the other switch is still selected. The toggled switch itself
+also stays selected. Applying the same argument in reverse within
+one class rules out new selections there. Each selected switch is
+measure preserving, since its selection test persists under its own
+transposition. The distinct exchanged sites now give all combinations
+of resolutions with equal conditional probability, equivalently by
+averaging over the finite group of involutions.
+
+Finally \(G_{ef}\) is exactly the event of disjoint exchanged sites
+and the existence of a common selecting coloring. The same coloring
+works after either toggle by the pair argument. The two disjoint
+transpositions commute, as claimed.
+\end{proof}
+
+
+\subsection{The second moment}
+Write \(T_e\) for the switch with its activity test, \(U_e v=v\circ T_e\)
+and \(Q_e=(\id-U_e)/2\). The rank test is unchanged by the
+transposition, so \(T_e\) is a measure-preserving involution and
+\(Q_e\) an orthogonal projection. For \(v\) on \(C\) put
+\begin{equation}\label{eq:operators}
+ q_e=Q_e v,\qquad H=\sum_e\gamma_e Q_e,\qquad
+ E=\sum_e\gamma_e\norm{q_e}^2,\qquad D=\norm{Hv}^2+E .
+\end{equation}
+Inactivity implies \(q_e=0\). For a fixed coloring let \(M_bv\)
+denote the pointwise sum of \(q_e\) over its selected proposals in
+class \(b\). Write \(\Pi_b\) for the orbit average of this selection.
+By Lemma~\ref{lem:orbit}, \(\Pi_b M_bv=0\), since each selected
+difference averages to zero on the orbit. Also
+\(\sum_b \E_{\rm col}M_bv=Hv\), where the expectation averages colors.
+
+\begin{lemma}\label{lem:square}
+Uniformly over these cubes and real \(v\),
+\[
+                  \sum_b\E_{\rm col}\norm{M_b v}^2 \le c D .
+\]
+\end{lemma}
+\begin{proof}
+All lists of chords in a sum below refer to active switches in the
+current sample. Use \(P_e\) for the parent of the peak in its peak
+resolution, leaving \(P_e\) absent in the valley resolution.
+Let \(O_e\) consist of \(R_e\) and \(B_e\) with this parent removed
+when present. The parent is singled out because a single chord may
+have arbitrarily many children.
+
+\paragraph{Counting the other incidences.}
+For each rank \(d\) a fixed chord \(c\) belongs to at most \(d+4\)
+lists \(O_e\). It may be a peak, a child of a peak, either side of a
+valley or one of its \(d\) interior siblings. In the last case its
+rank among the \(d\) determines the two sides. With
+\(A=\sum_{d\ge0}\gamma_d(d+2)(d+4)<\infty\), Cauchy--Schwarz gives
+\[
+  \left(\sum_{e:\,c\in O_e}\gamma_e |q_e|\right)^2
+    \le A\sum_{e:\,c\in O_e}\frac{\gamma_e |q_e|^2}{d(e)+2}.
+\]
+Thus
+\begin{equation}\label{eq:ordinary}
+  \E\sum_c \left(\sum_{e:\,c\in O_e}\gamma_e |q_e|\right)^2\le AE
+\end{equation}
+since \(|O_e|\le d(e)+2\). This also bounds the total absolute
+cross terms with \(O_e\cap O_f\ne\varnothing\), even counted once per
+common chord.
+
+\paragraph{Commuting pairs and the parent contribution.}
+By Lemma~\ref{lem:orbit} the two projections restricted to \(G_{ef}\)
+commute and the restriction itself commutes with them. Consequently
+each integrated term in the following ordered sum is nonnegative:
+\begin{equation}\label{eq:K}
+ K=\sum_{e\ne f}\gamma_e\gamma_f\int_{G_{ef}}q_e q_f\,d\Prob
+   =\sum_{e\ne f}\gamma_e\gamma_f\int_{G_{ef}}|Q_fQ_e v|^2\,d\Prob .
+\end{equation}
+Write \(w_c=\sum_{e:P_e=c}\gamma_e |q_e|\), using only peaks, and let
+\(Z=\E\sum_c |w_c|^2\). We claim
+\begin{equation}\label{eq:parent}
+                  Z\le (1+4\textstyle\sum_{d\ge0}\gamma_d) E+8K .
+\end{equation}
+Indeed, by weighted Cauchy--Schwarz the squared sum at \(c\) is at
+most the sum of \(\gamma_e\gamma_f|q_e|^2\) over ordered pairs of
+peaks with this parent. The diagonal costs at most \(E\). For distinct
+siblings \(G_{ef}\) holds. Bound
+\[
+ |q_e(\omega)|^2
+  \le 2 |q_e(T_f\omega)|^2+
+       2 |q_e(\omega)-q_e(T_f\omega)|^2 .
+\]
+The second terms cost at most \(8K\) by \eqref{eq:K}. For the first
+terms fix \(e\), the rank \(d'\) of \(f\), and which sibling lies
+farther right. The images of the sibling events by \(T_f\) are
+disjoint as \(f\) varies with these data. For \(f\) to the right,
+the new parent of \(e\) closes exactly at the old opening of \(f\),
+by \eqref{eq:pattern}. After that closing read \(d'\) consecutive
+primitive factors. The next site is the old closing of \(f\).
+For \(f\) to the left the new parent opens at the old closing of
+\(f\), and one parses in reverse. This recovers \(f\) in either
+case, including \(d'=0\). Changing variables for each fixed \(f\)
+therefore proves \eqref{eq:parent}.
+
+In the expansion of \(\norm{Hv}^2\), the distinct pairs outside
+\(G_{ef}\) with ordinary intersection cost at most \(AE\) by
+\eqref{eq:ordinary}. This covers any shared exchanged site. Any remaining active pair outside \(G_{ef}\)
+has \(P_e=c\in R_f\) or the reverse. The sum of the absolute
+contributions of these pairs is at most
+\[
+       2\E\sum_c w_c\sum_{f:c\in R_f}\gamma_f |q_f|
+          \le 2\sqrt{ZAE}
+\]
+by \eqref{eq:ordinary}. Dropping the nonnegative diagonal gives
+\(K\le\norm{Hv}^2+AE+2\sqrt{ZAE}\).
+Substituting in \eqref{eq:parent} and using
+\(16\sqrt{ZAE}\le Z/2+128AE\) proves
+\begin{equation}\label{eq:KZ}
+                              K+Z\le c D .
+\end{equation}
+
+\paragraph{Averaging over colors.}
+For two distinct proposals in one class, let \(J_{ef}\) denote
+joint selection at fixed colors. It is contained in \(G_{ef}\)
+and invariant under both switches. Thus
+\[
+                   \int_{J_{ef}}q_e q_f\,d\Prob
+                    =\int_{J_{ef}}|Q_fQ_e v|^2\,d\Prob .
+\]
+On \(G_{ef}\) the two red lists are disjoint. A common chord
+would place both lists in a single sibling list. A peak uses
+all the children, so any other switch sharing a red chord would
+either be identical or use a red chord as a changed side. For
+two valleys, distinct overlapping nonempty intervals of the
+sibling list put a flanking side of one inside the other interval.
+Equal nonempty intervals determine the same two flanking sides.
+These possibilities all contradict distinctness or compatibility.
+
+Conditional on the signs, retaining both red tests and only the
+four black tests of \(e\) gives
+\[
+     \Prob_{\rm col}(J_{ef}\mid \xi)
+      \le \one_{G_{ef}}(1-p)^{-4}\gamma_e\gamma_f .
+\]
+Apply this to the \emph{nonnegative square} in the last integral.
+By \eqref{eq:K}, the off-diagonal terms cost at most
+\((1-p)^{-4}K\) in total. The diagonal costs \(E\). This proves
+the lemma by \eqref{eq:KZ}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:smoothing}]
+Take \(v=(\id+H)^{-1}f\). The operator is invertible since \(H\)
+is positive semidefinite. At a positive maximum of \(v\) all its
+differences \(Q_ev\) are nonnegative, so \(v\le1\) there by
+\(v+Hv=f\). Apply the same argument to \(-v\).
+Since \(\ip{v}{Hv}=E\),
+\[
+ \begin{split}
+ D&=\ip{f}{Hv}
+    =\sum_b\E_{\rm col}\ip{(\id-\Pi_b)f}{M_b v}\\
+  &\le \left(\sum_b\E_{\rm col}\norm{(\id-\Pi_b)f}^2\right)^{1/2}
+        (cD)^{1/2}
+    \le \big(2\RR_C(f)cD\big)^{1/2}.
+ \end{split}
+\]
+Finally \(\norm{f-v}^2=\norm{Hv}^2\), and the peak and valley
+parts of \(\norm{Q_e v}^2\) agree by the switch involution. Hence
+\(E=(1-p)^4\DD(v)/2\). This gives the required bound.
+\end{proof}
+

@@ -1,0 +1,201 @@
+Using local dependencies from $BUILD/local-deps.json
+89 local file digests match SOURCE_SHA256
+Mathlib pin 0df444a360eaa60ab8c11dca51a86af692955474
++ lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake --version
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
++ lake --no-ansi --packages=$BUILD/local-deps.json --no-cache --wfail build Noodle
+✔ [2989/3072] Built Noodle.Basic (7.6s)
+✔ [2990/3072] Built Noodle.WeightInterface (3.3s)
+✔ [2991/3072] Built Noodle.Chords (4.2s)
+✔ [2992/3072] Built Noodle.ForestWeights (4.6s)
+✔ [2993/3072] Built Noodle.PolarInterface (2.8s)
+✔ [2994/3072] Built Noodle.Switch (3.8s)
+✔ [2995/3072] Built Noodle.DeleteFlow (4.4s)
+✔ [2996/3072] Built Noodle.ForestParse (3.4s)
+✔ [2997/3072] Built Noodle.WeightBase (2.7s)
+✔ [2998/3072] Built Noodle.Gaps (3.1s)
+✔ [2999/3072] Built Noodle.DeleteGap (3.0s)
+✔ [3000/3072] Built Noodle.ForestInverse (3.4s)
+✔ [3001/3072] Built Noodle.PolarCore (3.1s)
+✔ [3002/3072] Built Noodle.WeightGeometry (2.7s)
+✔ [3003/3072] Built Noodle.Splice (3.3s)
+✔ [3004/3072] Built Noodle.WeightResolvent (5.9s)
+✔ [3005/3072] Built Noodle.DeleteTerminal (3.3s)
+✔ [3006/3072] Built Noodle.ForestLedger (3.0s)
+✔ [3007/3072] Built Noodle.PolarHarris (2.8s)
+✔ [3008/3072] Built Noodle.Frozen (2.6s)
+✔ [3009/3072] Built Noodle.OrderInterface (2.4s)
+✔ [3010/3072] Built Noodle.WeightJoint (2.9s)
+✔ [3011/3072] Built Noodle.Encounter (2.8s)
+✔ [3012/3072] Built Noodle.WalkGood (2.8s)
+✔ [3013/3072] Built Noodle.DeleteMark (2.9s)
+✔ [3014/3072] Built Noodle.ForestVariance (3.9s)
+✔ [3015/3072] Built Noodle.ForestRecursive (4.2s)
+✔ [3016/3072] Built Noodle.PolarMajority (3.8s)
+✔ [3017/3072] Built Noodle.OrderBasic (2.8s)
+✔ [3018/3072] Built Noodle.AnchorInterface (2.6s)
+✔ [3019/3072] Built Noodle.WeightPersistence (2.9s)
+✔ [3020/3072] Built Noodle.Laminar (3.1s)
+✔ [3021/3072] Built Noodle.WeightCount (3.7s)
+✔ [3022/3072] Built Noodle.DeleteRep (2.0s)
+✔ [3023/3072] Built Noodle.DeleteStop (2.9s)
+✔ [3024/3072] Built Noodle.ForestMove (2.0s)
+✔ [3025/3072] Built Noodle.PolarFrozen (3.1s)
+✔ [3026/3072] Built Noodle.OrderCross (2.7s)
+✔ [3027/3072] Built Noodle.AnchorTail (2.8s)
+✔ [3028/3072] Built Noodle.Shift (2.0s)
+✔ [3029/3072] Built Noodle.DeleteTurn (4.1s)
+✔ [3030/3072] Built Noodle.DeleteWalk (4.6s)
+✔ [3031/3072] Built Noodle.WeightIncidence (6.1s)
+✔ [3032/3072] Built Noodle.ForestTail (3.7s)
+✔ [3033/3072] Built Noodle.Polar (3.2s)
+✔ [3034/3072] Built Noodle.Order (4.0s)
+✔ [3035/3072] Built Noodle.AnchorShift (3.7s)
+✔ [3036/3072] Built Noodle.DeleteStep (2.7s)
+✔ [3037/3072] Built Noodle.WeightBad (3.3s)
+✔ [3038/3072] Built Noodle.Forest (3.2s)
+✔ [3039/3072] Built Noodle.OrderCube (3.9s)
+✔ [3040/3072] Built Noodle.Anchor (3.3s)
+✔ [3041/3072] Built Noodle.Law (13s)
+✔ [3042/3072] Built Noodle.DeleteRun (2.9s)
+✔ [3043/3072] Built Noodle.WeightMixed (3.7s)
+✔ [3044/3072] Built Noodle.Protected (2.9s)
+✔ [3045/3072] Built Noodle.WeightColor (3.9s)
+✔ [3046/3072] Built Noodle.DeleteBudget (3.1s)
+✔ [3047/3072] Built Noodle.WeightSibling (3.0s)
+✔ [3048/3072] Built Noodle.Events (6.7s)
+✔ [3049/3072] Built Noodle.DeleteCompare (3.1s)
+✔ [3050/3072] Built Noodle.WeightAverage (3.2s)
+✔ [3051/3072] Built Noodle.Delete (2.8s)
+✔ [3052/3072] Built Noodle.Cube (5.5s)
+✔ [3053/3072] Built Noodle.Observable (5.3s)
+✔ [3054/3072] Built Noodle.WeightDual (3.1s)
+✔ [3055/3072] Built Noodle.Regular (4.0s)
+✔ [3056/3072] Built Noodle.Windows (5.2s)
+✔ [3057/3072] Built Noodle.Weight (3.2s)
+✔ [3058/3072] Built Noodle.Comparison (3.2s)
+✔ [3059/3072] Built Noodle.Invariant (4.9s)
+✔ [3060/3072] Built Noodle.Roams (4.6s)
+✔ [3061/3072] Built Noodle.Branches (4.7s)
+✔ [3062/3072] Built Noodle.Predict (6.6s)
+✔ [3063/3072] Built Noodle.Far (6.8s)
+✔ [3064/3072] Built Noodle.Short (7.7s)
+✔ [3065/3072] Built Noodle.Loss (6.8s)
+✔ [3066/3072] Built Noodle.Translate (7.6s)
+✔ [3067/3072] Built Noodle.Extinction (6.6s)
+✔ [3068/3072] Built Noodle.Original (7.1s)
+✔ [3069/3072] Built Noodle.WindowExit (7.1s)
+✔ [3070/3072] Built Noodle.ModelChecks (8.2s)
+✔ [3071/3072] Built Noodle (7.6s)
+Build completed successfully (3072 jobs).
++ lake --no-ansi --packages=$BUILD/local-deps.json env lean -j2 Verify.lean
+theorem Noodle.stationary_noodle : ∀ᵐ (z :
+  Bool →
+    ℤ → ℤ) ∂Measure.infinitePi fun x => Measure.infinitePi fun x => 2⁻¹ • Measure.dirac 1 + 2⁻¹ • Measure.dirac (-1),
+  ∀ (v : ℤ),
+    {u |
+        Relation.EqvGen (fun i j => ∃ r, z r i = 1 ∧ IsLeast {k | i < k ∧ ∑ l ∈ Finset.Icc i k, z r l = 0} j) v
+          u}.Finite :=
+Noodle.original_finite
+theorem Noodle.original_theta_zero : Noodle.originalLaw {z | {j | Noodle.OriginalConn z 0 j}.Infinite} = 0 :=
+have h := Filter.Eventually.mono Noodle.original_finite fun x hx => Set.not_infinite.mpr (hx 0);
+Eq.mp
+  (congrFun'
+    (congrArg Eq
+      (congrArg (⇑Noodle.originalLaw) (congrArg Set.ofPred (funext fun a => Noodle.original_theta_zero._simp_1_1))))
+    0)
+  (Eq.mp (congrArg (fun _a => _a) (propext ae_iff)) h)
+Noodle.firstReturn_iff {w : Noodle.Row} {i j : ℤ} :
+  Noodle.FirstReturn (fun l => Noodle.sign (w l)) i j ↔ Noodle.Chord w i j
+def Noodle.OriginalConn : Noodle.OriginalSample → ℤ → ℤ → Prop :=
+fun z => Relation.EqvGen fun i j => ∃ r, Noodle.FirstReturn (z r) i j
+def Noodle.FirstReturn : (ℤ → ℤ) → ℤ → ℤ → Prop :=
+fun z i j => z i = 1 ∧ IsLeast {k | i < k ∧ ∑ l ∈ Finset.Icc i k, z l = 0} j
+def Noodle.originalLaw : Measure Noodle.OriginalSample :=
+Measure.infinitePi fun x => Measure.infinitePi fun x => Noodle.signLaw
+def Noodle.signLaw : Measure ℤ :=
+2⁻¹ • Measure.dirac 1 + 2⁻¹ • Measure.dirac (-1)
+def Noodle.ValidRow : (ℤ → ℤ) → Prop :=
+fun z =>
+  (∀ (i : ℤ), z i = 1 ∨ z i = -1) ∧
+    (∀ (i : ℤ), z i = 1 → ∃! j, Noodle.FirstReturn z i j) ∧
+      (∀ (j : ℤ), z j = -1 → ∃! i, Noodle.FirstReturn z i j) ∧
+        (∀ (i j : ℤ), Noodle.FirstReturn z i j → z j = -1) ∧
+          ∀ (a b c d : ℤ), Noodle.FirstReturn z a b → Noodle.FirstReturn z c d → a < c → c ≤ b → d < b
+Noodle.original_matching : ∀ᵐ (z : Noodle.OriginalSample) ∂Noodle.originalLaw, ∀ (r : Bool), Noodle.ValidRow (z r)
+Noodle.original_probability : IsProbabilityMeasure Noodle.originalLaw
+Noodle.ae_extinction : ∀ᵐ (x : Noodle.Sample) ∂Noodle.law, ∀ (i : ℤ), {j | Noodle.Conn x i j}.Finite
+Noodle.theta_zero : Noodle.theta = 0
+Noodle.theta_iff_absence : Noodle.theta = 0 ↔ ∀ᵐ (x : Noodle.Sample) ∂Noodle.law, ¬Noodle.Survival x
+Noodle.dangling_iff_exit {x : Noodle.Sample} {n : ℕ} (hx : Noodle.Good x) : Noodle.Dangling n x ↔ Noodle.Exit n x
+Noodle.dangling_local (n : ℕ) : Noodle.LocalTest n (Noodle.Dangling n)
+Noodle.q_antitone : Antitone Noodle.q
+Noodle.q_limit : Filter.Tendsto Noodle.q Filter.atTop (nhds Noodle.theta)
+Noodle.theta_inf : Noodle.theta = ⨅ n, Noodle.q n
+'Noodle.stationary_noodle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.original_theta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.original_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.original_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ae_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.theta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ae_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.theta_iff_absence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.dangling_iff_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.dangling_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.q_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.q_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.theta_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Noodle.ModelChecks.original_exact_cylinders (s : Finset (Bool × ℤ)) (w : Bool × ℤ → Bool) :
+  Noodle.originalLaw {z | ∀ q ∈ s, z q.1 q.2 = Noodle.sign (w q)} = 2⁻¹ ^ s.card
+Noodle.ModelChecks.labeled_graph_extinction :
+  ∀ᵐ (z : Noodle.OriginalSample) ∂Noodle.originalLaw,
+    ∀ (i : ℤ), {j | Relation.ReflTransGen (Noodle.ModelChecks.link z) i j}.Finite
+Noodle.ModelChecks.one_edge_per_row :
+  ∀ᵐ (z : Noodle.OriginalSample) ∂Noodle.originalLaw,
+    ∀ (i : ℤ) (r : Bool), ∃! e, (↑e).1 = r ∧ Noodle.ModelChecks.touches i e
+Noodle.ModelChecks.global_probability_zero : Noodle.originalLaw {z | ∃ i, {j | Noodle.OriginalConn z i j}.Infinite} = 0
+Noodle.ModelChecks.nonempty_infinite_event :
+  ∃ z, (∀ (r : Bool), Noodle.ValidRow (z r)) ∧ {j | Noodle.OriginalConn z 0 j}.Infinite
+'Noodle.ModelChecks.original_exact_cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.measurable_integer_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.labeled_graph_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.labeled_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.one_edge_per_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.finite_labeled_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.parallel_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.global_probability_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.nonempty_infinite_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.law_theta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noodle.ModelChecks.all_coordinates_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake --no-ansi --packages=$BUILD/local-deps.json env lean -j2 Replay.lean
+Dependency set 36058, project 2241, axioms [Quot.sound, Classical.choice, propext], opaques 29
+Kernel replay at trust level 0 succeeded for 36058 declarations.
+Theorem types, universe parameters and proof bodies agree for [Noodle.stationary_noodle,
+ Noodle.original_matching,
+ Noodle.original_theta_zero,
+ Noodle.ae_extinction,
+ Noodle.theta_zero,
+ Noodle.original_probability,
+ Noodle.law_as_single_product,
+ Noodle.coin_mass,
+ Noodle.ae_unique,
+ Noodle.theta_iff_absence,
+ Noodle.dangling_iff_exit,
+ Noodle.dangling_local,
+ Noodle.q_antitone,
+ Noodle.q_limit,
+ Noodle.theta_inf,
+ Noodle.ModelChecks.original_exact_cylinders,
+ Noodle.ModelChecks.measurable_integer_event,
+ Noodle.ModelChecks.labeled_graph_extinction,
+ Noodle.ModelChecks.labeled_origin,
+ Noodle.ModelChecks.one_edge_per_row,
+ Noodle.ModelChecks.finite_labeled_edges,
+ Noodle.ModelChecks.parallel_probability,
+ Noodle.ModelChecks.global_probability_zero,
+ Noodle.ModelChecks.nonempty_infinite_event,
+ Noodle.ModelChecks.law_theta_eq,
+ Noodle.ModelChecks.all_coordinates_valid]
+All requested project checks passed.

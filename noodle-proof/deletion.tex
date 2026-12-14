@@ -1,0 +1,205 @@
+\section{Translation by successive deletions}\label{sec:deletion}
+
+We now complete the proof of Proposition~\ref{prop:translate}. The
+following finite estimate is the link between translation and
+sibling variance. On \(C\) write \(D_0\) for composition with the
+cyclic shift on \(I=I_N\) that puts the old sign of the next site
+at each site.
+
+\begin{lemma}\label{lem:deletion}
+There is an absolute constant \(c\) with the following property.
+For every \(m\ge0\), \(\eps>0\), and all \(N\) sufficiently large
+depending only on \(m,\eps\), on every such cube and for
+\(|g|,|v|\le1\) on \(C\), if \(g\) depends only on \(I_m\) then
+\begin{equation}\label{eq:shiftbound}
+ \norm{D_0g-g}^2\le
+ c\left(\norm{g-v}^2+\WW(v)+\A(v)\right)+\eps.
+\end{equation}
+\end{lemma}
+
+\subsection{Shifts on the remaining sites}
+Choose even \(r\) with \(m<r<N\). Initially all sites in \(I_N\)
+are active. We delete sites strictly between \(-r\) and \(r\).
+Here activity refers only to the list used for the shift. Each
+deletion is decided using the positions and signs of sites already
+deleted. Read the sign of the new deletion and continue. The procedure
+is grouped into a deterministic number of stages, possibly empty.
+At each stage end, changing any active signs keeps the history so far
+unchanged, by replaying the decisions. Thus the active signs are
+conditionally uniform. Let \(T\) put the sign of the cyclic successor
+at each active site and fix the deleted signs. It preserves each
+history class and permutes it bijectively. So \(D v=v\circ T\) is
+unitary on the cube.
+
+Write \(\Delta=D_{\rm new}-D_{\rm old}\) for one stage. If
+\(\Delta^*a=0\) and \(\Delta b=0\), then
+\begin{align}
+ \norm{D_{\rm old}v-v}^2-\norm{D_{\rm new}v-v}^2
+   &=2\ip{v-a}{\Delta(v-b)}\notag\\
+   &\le2\big(\norm{v-a}^2+\norm{v-b}^2\big).\label{eq:drop}
+\end{align}
+This follows by expanding the two squares, since \(\|\Delta\|\le2\).
+We seek functions close to \(v\) that agree on pairs of inputs with
+the same output under the two maps, and on pairs of outputs from
+the same input, respectively. All errors are measured on the original
+cube, so \eqref{eq:drop} can be summed without propagating errors.
+
+\subsection{The deletion procedure}
+First delete the odd sites strictly between the boundaries, one per
+stage. For such a site \(h\) its neighbors \(h-1,h+1\) are present.
+The new shift is the old shift with \(h,h+1\) swapped on its input,
+or \(h-1,h\) swapped on its output. For \(a,b\) average \(v\) with
+its image by the corresponding input and output swaps. The sum of
+the two squared errors over these stages is at most \(\A(v)/4\).
+
+Call the word strictly between consecutive remaining sites within
+the boundaries a gap word. The gaps start as single signs at odd
+positions. Throughout the procedure each is of the form \(\plus D\)
+or \(D\minus\) with \(D\) Dyck. Call these positive and negative
+gaps. Given a positive gap followed by a negative gap, delete the
+remaining site \(i\) that separates them. The new gap
+\[
+                            \plus D\,\xi_i\,E\minus
+\]
+is positive if \(\xi_i=+\) and negative otherwise, by the Dyck rule.
+
+Scan the original odd labels \(h\) from right to left, one stage
+per label. At \(h\) the singleton gap there is still intact.
+Inductively the processed suffix has a string of \(k\) negative gaps
+followed by positive gaps. If \(\xi_h=-\), do nothing. If \(\xi_h=+\),
+merge with the leading negatives in order until the \(k\) gaps are
+exhausted or a negative separator sign is read, including that deletion.
+A plus keeps the merged gap positive, while a minus makes it negative
+and ends the stage. This proves the claimed suffix structure and the
+permitted dependence of the decisions.
+
+\subsection{A representative for a whole stage}
+For each \(h\) in this scan define two functions \(a_h,b_h\) on the
+cube by the following rule. Use \(a_h\) in input mode and \(b_h\) in
+output mode. For a word \(\omega\) with \(\omega_h=-\), return
+\(v(\omega)\). Otherwise mark a minus \(j\) as follows.
+\begin{itemize}[nosep]
+\item In input mode mark the closing of \(h\).
+\item In output mode mark \(h-1\) if negative, and the closing of \(h\)
+otherwise.
+\end{itemize}
+If the mark is missing in \(I_N\) return zero. Flip that minus to
+plus, giving \(\xi=\omega^j\). If \(h\) does not close in \(I_N\)
+in \(\xi\), again return zero. In all other cases return
+\[
+        L_h(\xi)=
+         \begin{cases}
+           \overline G_{C_h(\xi)}(\xi)& C_h(\xi)\ne\varnothing,\\
+           G_{h-1}(\xi)& C_h(\xi)=\varnothing .
+         \end{cases}
+\]
+In particular the value after a successful marking is determined by
+the changed word and \(h\).
+
+We check \(\Delta^*a_h=0\) and \(\Delta b_h=0\).
+Consider a nonempty stage at \(h\) on an input \(\omega\). Write
+\(i_0=h-1,\ i_1=h+1\) and let \(i_1,\ldots,i_{k+1}\) be the successive
+active sites bounding the leading negative gaps. Suppose the stage
+deletes \(i_1,\ldots,i_l\). Then \(l\le k\) and the input values
+\(s_j=\omega_{i_j}\) satisfy \(s_1=\cdots=s_{l-1}=+\). On the
+output slots \(i_0,\ldots,i_l\) the old and new shifts give
+\begin{equation}\label{eq:turn}
+         (s_1,\ldots,s_l,s_{l+1}),\qquad (s_{l+1},s_1,\ldots,s_l).
+\end{equation}
+The outputs agree everywhere else. Also the two inputs \(\omega\)
+and \(T_{\rm old}^{-1}T_{\rm new}\omega\) have exactly the same
+two lists \eqref{eq:turn} on the input slots \(i_1,\ldots,i_{l+1}\)
+and agree elsewhere. Indeed \(T_{\rm new}\omega\) preserves the
+deleted signs of the old history, so the inverse old shift uses
+the old active set.
+
+In either comparison there is no change if all slots are plus.
+Otherwise changing the first minus of each displayed list to plus
+gives identical lists. If both last signs were negative the second
+minus remains in the last slot. The first minus is precisely the
+prescribed mark. In output mode \(i_0\) has priority. Starting with
+\(i_1\) each earlier plus slot and the following negative gap form
+a primitive word \(\plus E\minus\), so the first minus slot closes
+\(h\) whenever the extra mark is not used. The intervening gaps are
+the same in both words because the old deleted signs are fixed.
+Thus the flipped words agree even if \(h\) fails to close again
+inside the cube. This proves both kernel identities. An empty stage
+has identical maps on that input and needs no separate condition.
+
+\subsection{Charging the representatives}
+Let \(\rho_{h,N}\) be the probability that the partial sums starting
+at \(h+1\) never reach \(-3\) through \(N\). Outside this event,
+a positive \(h\) has a mark and closes again after the mark is flipped,
+since the partial sums increase by at most two. A missing mark
+or missing new closing costs at most one unit in squared error.
+
+For a successful mark split the error sum according to its absolute
+position \(j\). Change variables from \(\omega\) to \(\xi=\omega^j\).
+For fixed \(j\) this is a bijection onto the image with unchanged
+word mass. If \(j\ne h-1\), the strict interior of the old chord
+\(h\to j\) is still Dyck in \(\xi\), and \(j\) is now a child of
+\(h\). Thus at fixed \(\xi,h\) the squared errors from these positions
+sum to at most \(V(\xi,C_h)\) in each mode. The extra mark \(h-1\)
+costs zero for an empty child list. Otherwise \(h+1\) is the first
+child, and the extra cost is at most
+\[
+ |G_{h-1}-L_h|^2
+ \le 3\left(|G_{h-1}-G_h|^2+|G_h-G_{h+1}|^2+V(\xi,C_h)\right).
+\]
+Here \(\xi_{h-1},\xi_h,\xi_{h+1}\) are all plus. For each adjacent
+pair the unconditional cube bound
+\[
+ \E\left[\one_{\{\xi_i=\xi_{i+1}=+\}}|G_i-G_{i+1}|^2\right]
+              \le \norm{v-v\circ\tau_{i,i+1}}^2
+\]
+follows by flipping \(i\). Distinct odd \(h\)'s use disjoint sets
+of adjacent pairs. Consequently, with \(D_{\rm end}\) the final shift,
+summing \eqref{eq:drop} gives
+\begin{equation}\label{eq:shiftcost}
+ \norm{D_0v-v}^2\le \norm{D_{\rm end}v-v}^2+
+       c\left(\WW(v)+\A(v)+\sum_{-r<h<r,\ h\ {\rm odd}}\rho_{h,N}\right).
+\end{equation}
+
+\subsection{The terminal shift and the limits}
+At termination all negative gaps precede all positive gaps.
+If \(x\) is a remaining interior site, either all gaps on its left
+within the boundaries are negative, or all gaps on its right are
+positive. In the first case every suffix of the word strictly between
+\(-r\) and \(x\) has nonpositive total. Each full negative gap pays
+for a separator of value at most one, and any suffix of \(D\minus\)
+is nonpositive. In the second case every prefix strictly between
+\(x\) and \(r\) has nonnegative total by the reverse argument.
+
+For each fixed \(x\), almost surely some finite suffix before \(x\)
+has positive total and some finite prefix after \(x\) has negative
+total, by recurrence. Thus for fixed \(m\) the probability that
+any site of \(I_m\) remains tends to zero as \(r\to\infty\), uniformly
+in \(N>r\) and the exterior, since these finite-window signs have
+the fair product law. This makes \(\norm{D_{\rm end}g-g}^2\) arbitrarily
+small. Fix such an \(r\) first. Then \(\sum_h\rho_{h,N}\to0\)
+as \(N\to\infty\) by recurrence and finiteness of the list.
+For either unitary \(D\) one has
+\[
+            \norm{Dg-g}^2\le3\norm{Dv-v}^2+6\norm{g-v}^2.
+\]
+Use this in both directions at the two ends of \eqref{eq:shiftcost}.
+This proves Lemma~\ref{lem:deletion}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:translate}]
+Return to the full product law and take a cylinder function \(|g|\le1\)
+supported on \(I_m\) in both rows. For \(N\) sufficiently large the
+initial cyclic shift agrees with the unit shift on all coordinates
+of the chosen row read by \(g\). On each good cube take \(v\) from
+Lemma~\ref{lem:smoothing} applied to \(f\). Lemmas~\ref{lem:sibling}
+and \ref{lem:deletion}, with \(\A(v)\le2\DD(v)\), give
+\[
+ \cnorm{S_rg-g}^2
+       \le c\left(\RR_C(f)+\cnorm{g-f}^2\right)+\eps .
+\]
+This eliminates \(v\) before averaging, so no measurable choice of
+the auxiliary functions is needed. Integrate over the exterior and
+bound the first term by \(c\sup_N\E\,\RR_C(f)\). Finally approximate
+\(f\) in \(L^2\) by such bounded cylinder functions and send \(\eps\)
+to zero. The constant is independent of every radius. Translation
+is an isometry, giving the desired inequality.
+\end{proof}

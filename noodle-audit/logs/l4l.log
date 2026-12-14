@@ -1,0 +1,7 @@
+Lean4Lean version 61ff34ddcc852e9cec61a73f3e688b6b2011b78e, driver CheckNoodle.lean
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+100dbf1d4d4a281b11774d0a69b4a6e7b50bccabccad53e66d19b53811a216bd  ../lean4lean/CheckNoodle.lean
+Mon Dec 14 01:57:22 UTC 2026
+Lean4Lean replayed 34569 declarations for Noodle.stationary_noodle, including its proof.
+Mon Dec 14 01:58:22 UTC 2026
+Exit status 0

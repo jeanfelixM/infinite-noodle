@@ -1,0 +1,12 @@
+Con-leche dae5c6174d398fb0ddb71f50ac37e29fd60ccbe8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+448a37c01c39d0b1c99f3fc3fd7a2ffb61dcb7d00ef86dda62c49268c3fdc43f  challenge.ndjson
+68baeb0b42bfded39adb5f45bc91185a5338e3149ff3022a73d836756a7611a9  solution.ndjson
+con-leche --verified --jobs=3 --compare challenge.ndjson solution.ndjson
+con-leche: stats: phases: parse 0.9s (index 0.0s), check 8.0s
+con-leche: stats: check pool: 8.082s wall, 3 workers, 34569 records, busy 24.050s (99.1%); tail 0.003s after the last start, 3 busy then, 0.001s worker-time in it (11.7%)
+con-leche: stats: phases: parse 9.4s (index 0.0s), check 5.3s
+con-leche: stats: check pool: 5.361s wall, 3 workers, 27715 records, busy 16.013s (99.5%); tail 0.023s after the last start, 3 busy then, 0.030s worker-time in it (41.9%)
+con-leche: accepted 27715 declarations, 1 axioms justified by the solution solution.ndjson (34569 declarations accepted) (--verified)
+con-leche: axiom Noodle.stationary_noodle justified by the solution
+Exit status 0

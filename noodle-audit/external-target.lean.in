@@ -1,0 +1,17 @@
+import Mathlib.Probability.ProductMeasure
+import Mathlib.Data.Int.Interval
+
+open MeasureTheory
+open scoped ENNReal
+
+/- External specification for con-leche --compare only.
+   This file is compiled separately, without the proof project on the
+   search path. The solution must justify this exact statement. -/
+axiom Noodle.stationary_noodle :
+    ∀ᵐ X : Bool → ℤ → ℤ ∂(Measure.infinitePi fun _ : Bool =>
+       Measure.infinitePi fun _ : ℤ =>
+         (2⁻¹ : ℝ≥0∞) • Measure.dirac (1:ℤ) + (2⁻¹ : ℝ≥0∞) • Measure.dirac (-1:ℤ)),
+    ∀ v : ℤ, Set.Finite {u : ℤ |
+      Relation.EqvGen (fun i j : ℤ => ∃ s : Bool, X s i = 1 ∧
+        IsLeast {k : ℤ | i < k ∧ (∑ l ∈ Finset.Icc i k, X s l) = 0} j) v u}
+

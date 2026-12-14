@@ -1,0 +1,27 @@
+448a37c01c39d0b1c99f3fc3fd7a2ffb61dcb7d00ef86dda62c49268c3fdc43f  challenge.ndjson
+68baeb0b42bfded39adb5f45bc91185a5338e3149ff3022a73d836756a7611a9  solution.ndjson
+con-leche: stats: phases: parse 0.9s (index 0.0s), check 3.7s
+con-leche: stats: check pool: 3.798s wall, 3 workers, 34569 records, busy 11.378s (99.8%); tail 0.002s after the last start, 3 busy then, 0.001s worker-time in it (20.3%)
+con-leche: stats: phases: parse 5.0s (index 0.0s), check 2.4s
+con-leche: stats: check pool: 2.460s wall, 3 workers, 27715 records, busy 7.334s (99.3%); tail 0.020s after the last start, 3 busy then, 0.024s worker-time in it (40.1%)
+con-leche: accepted 27715 declarations, 1 axioms justified by the solution solution.ndjson (34569 declarations accepted) (--verified)
+con-leche: axiom Noodle.stationary_noodle justified by the solution
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Export solution.ndjson 68baeb0b42bfded39adb5f45bc91185a5338e3149ff3022a73d836756a7611a9 SHA-256
+2026-12-14T02:05:29.296022+00:00 nanoda_bin nanoda.json
+nanoda_bin exit 0 time 5.99 s
+2026-12-14T02:05:35.286267+00:00 con-ron --verified --jobs=3 solution.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 34565 declarations (--verified)
+con-ron exit 0 time 13.40 s
+2026-12-14T02:05:48.689032+00:00 con-leche --verified --jobs=3 solution.ndjson
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 34565 declarations (--verified)
+con-leche exit 0 time 12.33 s
+2026-12-14T02:06:01.022199+00:00 leanchecker --from-export solution.ndjson
+Lean default kernel accepts the solution
+leanchecker exit 0 time 20.04 s
+2026-12-14T02:06:21.063374+00:00 leanchecker-paranoid --from-export solution.ndjson
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0 time 29.15 s
+All selected bundled checkers returned 0.

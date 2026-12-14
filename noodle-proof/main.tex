@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\VS}{\operatorname{VarSum}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_2}
+\newcommand{\cnorm}[1]{\left\lVert#1\right\rVert_{2,C}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\plus}{\mathord{+}}
+\newcommand{\minus}{\mathord{-}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\prec}
+\newcommand{\gact}{\mathsf{act}}
+\newcommand{\supp}{\operatorname{supp}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\li}{\mathop{\rm in}}
+\newcommand{\lo}{\mathop{\rm out}}
+\newcommand{\sgn}{\mathop{\rm sgn}}
+\newcommand{\citenoodle}[1]{\texttt{\small\detokenize{#1}}}
+\hypersetup{pdftitle={Finiteness of components in the stationary infinite noodle}}
+\title{Finiteness of components in the stationary infinite noodle}
+\author{A proof with a Lean formalization\\[2pt]\small Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the superposition of two independent fair parenthesis
+matchings of the integer line has only finite components almost surely.
+A unique infinite path would give an order comparison which changes
+sign under translation by one. On suitable cubes of planar switches,
+survival is an intersection of an increasing and a decreasing event.
+This forces the order comparison to be nearly invariant under
+resampling many switches together. A finite-dimensional estimate
+converts this into control of a weighted sum of individual exchange
+errors. To bound translation by the same sum, we delete sites in
+batches and distribute the cost of changing a tree across its possible
+closing parentheses. A polynomial on a binary tree bounds the total
+weight of inverse changes. We include the uniqueness argument and give
+the precise statement checked in Lean.
+\end{abstract}
+
+\section{Statement and strategy}\label{sec:setup}
+Use the product probability space of independent fair signs
+\(\omega_i^r\) for \(i\in\Z\) and \(r\in\{U,D\}\). For each \(+1\)
+in row \(r\), draw a chord from its position \(i\) to
+\[
+ M_r(i)=\min\left\{j>i:\ \sum_{k=i}^j\omega_k^r=0\right\},
+\]
+and specify the reverse match at \(j\). The upper and lower matchings
+give the entire edge multiset, including parallel edges when they agree.
+Write \(C(i)\) for the resulting component of \(i\).
+
+\begin{theorem}\label{th:main}
+In this model,
+\[
+                 \theta=\Prob(|C(0)|=\infty)=0.
+\]
+Almost surely there is no infinite component.
+\end{theorem}
+
+The question is posed for this model by Curien, Kozma, Sidoravicius
+and Tournier~\cite{CKST} and as Conjecture~1.7 in
+Borga, Gwynne and Park~\cite{BGP}. The former authors prove uniqueness
+if an infinite path exists \cite[Theorem~1]{CKST}. We give a proof
+of that ingredient below for completeness. The local limit from
+finite meandric systems \cite[Proposition~5]{FT} and the boundary
+theorem \cite[Theorem~1.12]{BGP} are not needed. All finite samples
+in this proof have the raw independent fair-sign law. For related
+approaches see the finite-shape probabilities discussed by Bostan,
+F\'eray and Th\'evenin~\cite[Section~1.2]{BFT} and the adjacent
+peak and valley dynamics on open systems studied by
+Wei~\cite[Section~4]{Wei}. Our switches allow an arbitrary Dyck
+word between the two exchanged signs.
+
+Here are elementary details of the construction. In either direction
+the walk hits every integer level almost surely. For example, from zero
+the probability of hitting \(b>0\) before \(-a<0\) is \(a/(a+b)\), by
+the linear difference equation with the two boundary values. Exit from
+the finite interval is almost sure by considering disjoint runs of
+\(a+b\) steps. Send \(a\) to infinity and use symmetry, translations
+and countability. Thus every opening has a partner and reading backwards
+with reversed signs gives the inverse partner of each closing. Each
+strict chord interior is a Dyck word, meaning a balanced finite word
+with nonnegative partial sums. The stack rule or the first return
+description makes chords disjoint or nested. Every chord has an
+immediate strictly enclosing chord, its parent, by the visits to one
+level lower on both sides. A parent's children are the primitive factors
+of its strict interior, in spatial order, where a primitive word is a
+nonempty Dyck word with no earlier positive-time return to zero.
+Every chord joins opposite parities. Each component of the two-row
+graph is an even cycle or a double ray.
+
+For \(I_R=[-R,R]\cap\Z\), let \(q_R=\Prob(C(0)\not\subseteq I_R)\).
+The ordinary finite stack in each row finds all and only the pairs with
+both endpoints there, since a first return between two such sites is
+tested using only the intervening signs. Leave unmatched ends as exits.
+A path from zero to any such exit is equivalent to leaving the interval.
+The exit events decrease to infinitude, so
+\(\lim_R q_R=\inf_R q_R=\theta\).
+Also the probability of some infinite component vanishes if and only
+if \(\theta=0\), by stationarity and the countable union over vertices.
+Ergodicity applies to this global event. Indeed an invariant event can
+be approximated by a cylinder event, two distant translates of which
+are independent, forcing the original probability to equal its square.
+This argument alone imposes no zero-one law on \(\theta\).
+
+One useful consequence is that a measurable event invariant under
+translations by two is still trivial. Use two far-apart even translates
+in the cylinder argument. In particular its truth is almost surely
+unchanged by any fixed finite permutation of signs. All almost-sure
+properties used below may be imposed simultaneously after every finite
+permutation and every finite set of sign flips, by countability and
+invariance of the law.
+
+\subsection{The argument in two estimates}\label{sec:estimates}
+On the full product space let \(S_r\) translate just row \(r\),
+putting the old sign at \(i+1\) at the new \(i\), and set \(S=S_US_D\).
+Write \(\norm{\cdot}\) for the real \(L^2\) norm.
+For an interval \(I=I_N\) and a row \(r\), fix the other row and the
+signs outside \(I\) in row \(r\). The remaining assignments form a
+uniform cube \(C\). Write \(\E_C\) and \(\cnorm{\cdot}\) for its
+expectation and \(L^2\) norm. An assertion for almost every exterior
+can use simultaneous almost-sure properties at every point of \(C\).
+
+Call \(e=(i,j)\), \(i<j\) in \(I\), \emph{active} if its endpoints
+have opposite signs and its strict interior is a Dyck word. The
+switch exchanges the endpoints, replacing \(+W-\) by \(-W+\) or
+conversely. Here \(W\) is the same interior. Write \(\tau_e\) for
+the ordinary transposition of the two signs.
+A selection assigns to each \(\xi\in C\) a set \(B(\xi)\) of active
+pairs with disjoint exchanged sites and one fixed parity of the left
+site. It must satisfy
+\[
+                        B(\tau_e\xi)=B(\xi)\quad(e\in B(\xi)).
+\]
+Thus the selected pairs give a partition into subcubes. On each,
+the orientations of those pairs are independent fair bits. Denote by
+\(\Pi_B\) the averaging operator over these bits and put
+\[
+              \RR_C(f)=\max_B\cnorm{f-\Pi_B f}^2 .
+\]
+Equivalently the squared error for each \(B\) is the least one over
+functions constant on its subcubes. There are finitely many possible
+assignments of selections to the finite set of words. The maximum
+and all conditional errors are measurable.
+
+\begin{proposition}[Order comparison]\label{prop:order}
+If \(\theta>0\), there are measurable \(f_n\) with values in
+\(\{-1,1\}\) such that
+\[
+ \norm{Sf_n+f_n}\longrightarrow0,\qquad
+ \sup_{N\ge0}\E\,\RR_C(f_n)\longrightarrow0
+ \quad\text{for each row }r.
+\]
+The expectation in the second limit averages over the exterior for
+that row and \(I_N\).
+\end{proposition}
+
+\begin{proposition}[Translation comparison]\label{prop:translate}
+There is a finite absolute constant \(K\) such that, for either row
+and any measurable \(|f|\le1\),
+\[
+             \norm{S_r f-f}^2\ \le\ K\sup_{N\ge0}\E\,\RR_C(f).
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} from the propositions]
+Under \(\theta>0\), both one-row shifts preserve \(f_n\) up to
+\(o(1)\) in norm. Since shifts are isometries,
+\(\norm{Sf_n-f_n}\le\norm{S_Uf_n-f_n}+\norm{S_Df_n-f_n}\to0\).
+Together with \(\norm{Sf_n+f_n}\to0\) this contradicts
+\(\norm{f_n}=1\). Stationarity and countability give the last assertion.
+\end{proof}
+
+The proof of Proposition~\ref{prop:order} occupies
+Sections~\ref{sec:gaps}--\ref{sec:order}. For
+Proposition~\ref{prop:translate} there are three steps.
+Section~\ref{sec:weight} smooths \(f\) on a finite cube. The resulting
+function has small weighted exchange energy. Sections~\ref{sec:forest}
+and \ref{sec:route} use that energy to bound variations among siblings
+in the parenthesis trees. In Section~\ref{sec:deletion} we pass from a
+translation to these variations by deleting sites from a finite interval.
+
+\input{uniqueness.tex}
+\input{order.tex}
+\input{weight.tex}
+\input{forest.tex}
+\input{route.tex}
+\input{deletion.tex}
+\input{formal.tex}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BFT}
+A.~Bostan, V.~F\'eray and P.~Th\'evenin,
+\emph{Tree-indexed sums of Catalan numbers},
+\href{https://arxiv.org/abs/2507.23557v2}{arXiv:2507.23557v2}.
+\bibitem{BGP}
+J.~Borga, E.~Gwynne and M.~Park,
+\emph{On the geometry of uniform meandric systems},
+Comm.\ Math.\ Phys.\ \textbf{404} (2023), 439--494.
+\href{https://arxiv.org/abs/2212.00534v2}{arXiv:2212.00534v2}.
+\bibitem{CKST}
+N.~Curien, G.~Kozma, V.~Sidoravicius and L.~Tournier,
+\emph{Uniqueness of the infinite noodle},
+Ann.\ Inst.\ H.\ Poincar\'e D \textbf{6} (2019), 221--238.
+\href{https://arxiv.org/abs/1701.01083v2}{arXiv:1701.01083v2}.
+\bibitem{FT}
+V.~F\'eray and P.~Th\'evenin,
+\emph{Components in meandric systems and the infinite noodle},
+Int.\ Math.\ Res.\ Not.\ \textbf{2023}, 12538--12560, with correction.
+\href{https://arxiv.org/abs/2201.11572v3}{arXiv:2201.11572v3}.
+\bibitem{Wei}
+D.~J.~Wei,
+\emph{Uniform meandric systems as percolation on planar maps:
+conjectures and a numerical study},
+\href{https://arxiv.org/abs/2610.03730v1}{arXiv:2610.03730v1}.
+\end{thebibliography}
+\end{document}
+

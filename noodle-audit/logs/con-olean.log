@@ -1,0 +1,6 @@
+Con-leche dae5c6174d398fb0ddb71f50ac37e29fd60ccbe8
+Direct .olean check of the named declarations, including their dependencies
+con-leche: stats: phases: parse 9.6s (index 0.0s), check 9.9s
+con-leche: stats: check pool: 8.465s wall, 3 workers, 34658 records, busy 25.315s (99.6%); tail 0.027s after the last start, 3 busy then, 0.030s worker-time in it (37.5%)
+con-leche: accepted 34658 declarations (--verified)
+Exit status 0

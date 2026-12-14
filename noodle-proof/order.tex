@@ -1,0 +1,154 @@
+\section{An order comparison on the putative double ray}\label{sec:order}
+
+Assume \(\theta>0\). By ergodicity and Corollary~\ref{cor:unique}
+there is a unique double ray \(\HH\) almost surely. Its site set
+is unbounded in both spatial directions. A least or greatest site
+would have to lie somewhere in \(\Z\), but by stationarity each
+site has the same probability of being such an extremum.
+
+Direct each upper edge from even to odd and each lower edge from
+odd to even. Every site has one incoming edge and one outgoing edge.
+Write \(v\preceq w\) if \(w\) is reached from \(v\) in a nonnegative
+number of directed steps. This is a total order of type \(\Z\) on
+\(\HH\). Let \(x(a)\) be the first site of \(\HH\) at or to the
+right of \(a\), in the spatial coordinates, and define
+\[
+            f_n=2\one_{\{x(0)\preceq x(n)\}}-1 .
+\]
+On the exceptional set where these definitions fail use \(x(a)=a\)
+and \(f_n=1\). These random variables are measurable by countable
+path tests.
+
+Shifting both rows by one reverses the order on \(\HH\).
+Replacing \(x(0)\) by \(x(1)\) in our comparison has probability
+of error tending to zero. Indeed \(x(n)\) eventually leaves the
+finite intrinsic interval between \(x(0)\) and \(x(1)\), including
+its endpoints. Replacing \(x(n)\) by \(x(n+1)\) has the same
+asymptotic property by translating \(n\) to zero. The other site
+then comes from \(x(1-n)\), which goes to \(-\infty\) in spatial
+coordinates. Ties have vanishing probability, so
+\begin{equation}\label{eq:reverse}
+                       \norm{Sf_n+f_n}\longrightarrow0 .
+\end{equation}
+This needs no identification between the two spatial directions
+and the two ends of the directed ray.
+
+\subsection{Single exchanges}
+The four sites in \eqref{eq:pattern} alternate in parity, so the
+switch exchanges the destinations of two directed edges.
+If both are on the double ray, the finite segment between the cuts
+becomes a cycle and the remaining rays join in their original
+direction. If just one is on the double ray, a finite segment
+from a cycle is inserted. If both are on cycles, the double ray is
+unchanged. Thus the sites on the double ray before and after the
+switch differ by a finite set. Every pair of sites that belong to
+both rays has the same order before and after the change.
+
+Let \(T_e\) switch a fixed pair \(e\) on activity and do nothing
+otherwise. The preceding argument implies
+\begin{equation}\label{eq:fixed}
+ \Prob(f_n\ne f_n\circ T_e)\to0,\qquad
+ \Prob(f_n\ne f_n\circ T_{e+n})\to0,
+\end{equation}
+where \(e+n\) translates both sites by \(n\) in the same row.
+For the first limit, the far anchor is eventually identical in
+the two samples, since membership on the ray changes at only finitely
+many sites. The near anchors can be compared to any fixed common site
+on the two rays. The far anchor eventually leaves both resulting
+finite intrinsic intervals, so comparisons reduce to the comparison
+of two common sites. This proves eventual equality almost surely.
+The same reasoning applies to a far anchor moving to the left, and
+in either comparison order. Translate \(n\) to zero to get the second
+assertion. The direction of comparison may reverse under this
+translation, which is why both orders were included.
+
+\subsection{Several exchanges at once}
+Fix a finite cube \(C\) and a selection \(B\) from
+Section~\ref{sec:estimates}. In each orbit, order its bits from
+valley to peak. We allow any fixed subset of these bits to be frozen.
+For two deterministic sites let \(E_*\) be the event in the remaining
+cube that both sites belong to the double ray. By Lemma~\ref{lem:gap}
+and the two opposite monotonicities following \eqref{eq:pattern},
+\(E_*\) is the intersection of an increasing and a decreasing event.
+Consequently if two comparable points belong to \(E_*\), so does
+the entire order interval between them. The comparison of the two
+sites agrees at those points by switching one bit at a time.
+
+Write \(A_+,A_-\) for the two possible comparisons on \(E_*\).
+Their upward closures can meet only outside \(E_*\). For the uniform
+law \(\nu\) on this cube it follows that
+\begin{equation}\label{eq:harris}
+                    \nu(A_+)\nu(A_-)\le \nu(E_*^c).
+\end{equation}
+Indeed, two increasing indicators have nonnegative covariance.
+Conditioning on the last bit, use induction for the conditional
+covariances and the one-bit inequality for the conditional means.
+For one bit the covariance is one quarter the product of the
+two increments. Applying this to the two upward closures gives
+\eqref{eq:harris}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+It remains to show that the expected squared error of the orbit
+average tends to zero uniformly in the finite cube size and the
+selection. We allow the maximizing selection on each exterior.
+
+Fix \(\eps>0\). There is a rule using both rows in \([-R,R]\) that
+predicts \(x(0)\) with error probability smaller than \(\eps\).
+For instance, take \(l\) large so that \(x(0)>l\) is unlikely,
+and pick the first site in \([0,l]\) whose component exits
+\([-R,R]\), with a default when needed. For fixed \(l\) the
+finite components of these sites all lie in the window eventually.
+Translate the rule by \(n\) for the other anchor. Let \(P\) denote
+correct prediction at both ends, \(H=I_R\cup(n+I_R)\), and let
+\(F\) be the bits whose exchanged pair meets \(H\).
+Here and below meeting \(H\) means having an \emph{endpoint} in
+\(H\). The set of these bits is fixed on each orbit.
+
+First hold \(F\) fixed. Both predicted sites are constant on the
+remaining cube. Apply \eqref{eq:harris} to those two sites.
+On \(P\) they belong to the double ray and the true comparison is
+their comparison. Two independent samples from this cube have opposite
+true comparisons with probability at most
+\[
+        2\nu(P^c)+2\nu(A_+)\nu(A_-)\le 4\nu(P^c).
+\]
+Here \(\nu\) is the uniform law with \(F\) frozen. In particular
+the conditional variance of \(f_n\) is at most \(8\nu(P^c)\).
+
+For the bits in \(F\), the variance of the conditional mean is at
+most the expected sum of the squared one-bit differences of \(f_n\)
+on those bits. To see this, the variance on any fair cube is at most
+one quarter the sum of expected squared differences under the individual
+toggles. This follows by conditioning on the last bit, induction and
+Jensen's inequality. Apply this bound to the conditional mean,
+then use Jensen again on each difference. Therefore
+\begin{equation}\label{eq:protector}
+ \cnorm{f_n-\Pi_B f_n}^2\le
+  8\Prob_C(P^c)+
+   \E_C\sum_{\substack{e\in B(\xi)\\e\cap H\ne\varnothing}}
+      |f_n(\xi)-f_n(\tau_e\xi)|^2 .
+\end{equation}
+We obtained a sum only over the frozen bits. The constant multiplying
+the prediction error is independent of the number of such bits.
+
+Choose \(L\ge R\). Let \(J\) contain all pairs entirely within
+\(I_L\) and all pairs entirely within \(n+I_L\).
+A selected pair outside \(J\) meeting \(H\) is a peak exactly half
+of the time under orbit averaging. There are at most \(|H|\) such
+peaks and each is a genuine chord. Their contribution together with
+the valleys in \eqref{eq:protector} is bounded by
+\[
+  8|H|\,\Prob_C(\exists\text{ chord outside }J\text{ with an endpoint in }H).
+\]
+After averaging the exterior, the probability tends to zero as
+\(L\) increases, uniformly in \(n\), since each of the finitely many
+sites in \(I_R\) has a finite partner, and by translation.
+The remaining contribution is bounded, after exterior averaging, by
+\(4\sum_{e\in J}\Prob(f_n\ne f_n\circ T_e)\).
+By \eqref{eq:fixed} this tends to zero with \(n\) for fixed \(L\).
+All three bounds are independent of \(N\) and of the selection.
+Taking the upper limit in \(n\), then increasing \(L\), leaves at
+most \(16\eps\). Letting \(\eps\) decrease to zero and using
+\eqref{eq:reverse} proves the assertion.
+\end{proof}
+

@@ -1,0 +1,118 @@
+\section{Weights for closing parentheses}\label{sec:forest}
+
+The energy \(\DD\) discounts exchanges at high-degree chords.
+We will move a large group of siblings to a different parent, chosen
+by changing an earlier sibling. A single target word can result from
+many changes. This section constructs weights that both respect the
+discount and bound the total weight arriving at any one target.
+
+A Dyck word \(F\) is an ordered forest of primitive words. Give it
+a binary tree as follows, using the position of the next sign after
+\(F\) as an extra terminal label.
+\begin{itemize}[nosep]
+\item The empty word gives a tip with the terminal label.
+\item For \(F=\plus L\minus R\), split at the first return. The root
+is the initial opening. Its left subtree is the tree of \(L\), with
+terminal label the displayed closing. Its right subtree is the tree
+of \(R\), with the original terminal label.
+\end{itemize}
+Thus internal vertices are openings and tips are closings together
+with the extra terminal label. For the child forest \(F_a\) of an
+opening \(a\), the extra label is its own closing \(c_a\). Entering
+the \((d+1)\)-st child takes \(d\) right steps followed by one left
+step. Reaching \(c_a\) takes one right step per child.
+
+For the resulting tree \(T\), define on \(1/2\le t\le1\)
+\[
+ P_{\rm tip}(t)=t,\qquad P_{(L,R)}(t)=\tfrac13+pP_L(t)P_R(t),
+ \qquad p=\tfrac23 .
+\]
+Each polynomial preserves the interval and fixes both endpoints.
+For a vertex \(z\), let
+\[
+ a_T(z,t)=p^{\mathrm{depth}_T(z)}
+              \prod_{D\text{ off the path to }z} P_D(t).
+\]
+There is one factor for each strict ancestor, from the subtree
+of its child off the path. Write \(D_T(t)\) for the sum of these
+weights over tips and \(M_T(t)\) for their sum over internal vertices.
+The product rule gives \(D_T=P'_T\).
+
+\begin{lemma}\label{lem:poly}
+Take a common integer \(n\ge1\) at least as large as the number of tips
+of any tree under consideration, for instance \(n=|I|+1\) for the
+words used below. Write \([\,\cdot\,]\) for the uniform average at
+\(t_i=1/2+i/(2n)\), \(1\le i\le n\). Then
+\[
+              1\le [D_T]\le 2,\qquad [M_T]\le66 .
+\]
+\end{lemma}
+\begin{proof}
+The polynomial has nonnegative coefficients. Hence \(D_T\) is
+increasing in the weak sense. The average slope of \(P_T\) on the
+interval equals one and lies between the left and right rectangle
+averages of \(D_T\). Those averages differ by at most \(D_T(1)/n\le1\),
+since each tip has weight at most one.
+
+Put \(R(x)=6-36(2x-1)^2\). We claim
+\[
+                     M_T\le30D_T+R(P_T).
+\]
+This holds at a tip. At a fork with subtrees \(L,R'\) put
+\(x=P_L,\ y=P_{R'}\), so that
+\[
+ M_T=1+p(yM_L+xM_{R'}),\qquad D_T=p(yD_L+xD_{R'}).
+\]
+For \(s=2x-1,\ u=2y-1\) direct expansion gives
+\[
+\begin{split}
+ R(\tfrac13+pxy)-p\big(yR(x)+xR(y)\big)-1
+   &=(s+u-1)^2+(s+u)^2\\
+   &\quad+6(s-u)^2+4su(s+u-su)\ge0 .
+\end{split}
+\]
+This proves the claim by induction. Average it and use \(R\le6\).
+\end{proof}
+
+Define \(w_F(z)=[a_F(z,t)]\) for each tip of \(F\), identifying a
+word with its binary tree. If \(z\) lies in a subtree \(T'\) reached
+in \(e\) steps from the root, we have
+\begin{equation}\label{eq:prefix}
+   (p/2)^e w_{T'}(z)\ \le\ w_F(z)\ \le\ p^e w_{T'}(z)
+\end{equation}
+by the bounds on the off-path factors. The use of a common mesh
+ensures the same average on both sides.
+
+\begin{lemma}[Inverse changes]\label{lem:inverse}
+For Dyck words \(F,G,H\), consider
+\[
+                            F\minus G\minus H.
+\]
+At a tip \(z\) of \(F\), meaning a closing in \(F\) or the first
+displayed minus, change the minus to a plus. The result \(Y\) is
+Dyck and \(H\) remains a terminal list of whole trees. For any fixed
+\(Y\), the sum of \(w_F(z)\) over all such inverse choices is at most
+\(264\).
+\end{lemma}
+\begin{proof}
+The mark \(z\) becomes an internal vertex of \(Y\) with binary subtrees
+\(Y_{zL},Y_{zR}\). We show the asserted parsing together with
+\begin{equation}\label{eq:shuffle}
+ a_F(z,t)P_G P_H = a_Y(z,t) P_{Y_{zL}}P_{Y_{zR}} .
+\end{equation}
+For \(F\) empty the result is \(\plus G\minus H\), proving both facts.
+Otherwise write \(F=\plus L\minus R\). If the tip is in the left
+subtree, apply induction to \(L\minus R\minus G\). The result is
+enclosed by the initial plus and the minus before \(H\), followed
+by \(H\). The first binary step has off-path factor \(P_R\) in
+the input and \(P_H\) in the output, giving \eqref{eq:shuffle}.
+For a tip in the right subtree apply induction to \(R\minus G\minus H\)
+after the unchanged \(\plus L\minus\). The first step has off-path
+factor \(P_L\) on both sides.
+
+Given \(Y,z\), changing \(z\) back recovers \(F,G,H\), since the two
+displayed minuses are the first hits of \(-1\) and \(-2\). By
+\eqref{eq:shuffle} and \(1/2\le P\le1\), the source weight is at most
+\(4[a_Y(z,t)]\). Summing over internal vertices of \(Y\) and applying
+Lemma~\ref{lem:poly} proves the assertion.
+\end{proof}

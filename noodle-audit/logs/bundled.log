@@ -1,0 +1,22 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Export solution.ndjson 68baeb0b42bfded39adb5f45bc91185a5338e3149ff3022a73d836756a7611a9 SHA-256
+2026-12-14T01:52:46.787929+00:00 nanoda_bin nanoda.json
+nanoda_bin exit 0 time 12.49 s
+2026-12-14T01:52:59.282506+00:00 con-ron --verified --jobs=3 solution.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 34565 declarations (--verified)
+con-ron exit 0 time 30.16 s
+2026-12-14T01:53:29.445315+00:00 con-leche --verified --jobs=3 solution.ndjson
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 34565 declarations (--verified)
+con-leche exit 0 time 30.72 s
+2026-12-14T01:54:00.169770+00:00 leanchecker --from-export solution.ndjson
+Lean default kernel accepts the solution
+leanchecker exit 0 time 42.95 s
+2026-12-14T01:54:43.119080+00:00 leanchecker-paranoid --from-export solution.ndjson
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0 time 37.80 s
+2026-12-14T01:55:20.922927+00:00 lean4lean --import solution.ndjson
+uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'
+lean4lean exit 1 time 8.01 s
+Check the failures from lean4lean

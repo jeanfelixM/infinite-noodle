@@ -1,0 +1,35 @@
++ lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lean --print-prefix
++ lake --no-ansi --packages=$BUILD/local-deps.json env printenv LEAN_PATH
++ lake --no-ansi --packages=$BUILD/local-deps.json env $BUILD/export/.lake/build/bin/lean4export Noodle -- Noodle.stationary_noodle
+68baeb0b42bfded39adb5f45bc91185a5338e3149ff3022a73d836756a7611a9 $BUILD/receipt/files/solution.ndjson
+Challenge LEAN_PATH $BUILD/mathlib/.lake/packages/Cli/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/batteries/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/Qq/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/aesop/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/plausible/.lake/build/lib/lean:$BUILD/mathlib/.lake/build/lib/lean:$BUILD/lean/lib/lean
++ $BUILD/lean/bin/lean -j2 -o Challenge.olean Challenge.lean
++ $BUILD/export/.lake/build/bin/lean4export Challenge -- Noodle.stationary_noodle
+448a37c01c39d0b1c99f3fc3fd7a2ffb61dcb7d00ef86dda62c49268c3fdc43f $BUILD/receipt/files/challenge.ndjson
++ $BUILD/con-leche/.lake/build/bin/con-leche --verified --jobs=3 --compare $BUILD/receipt/files/challenge.ndjson $BUILD/receipt/files/solution.ndjson
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 3.1s
+con-leche: stats: check pool: 3.175s wall, 3 workers, 34569 records, busy 9.513s (99.8%); tail 0.001s after the last start, 3 busy then, 0.000s worker-time in it (13.0%)
+con-leche: stats: phases: parse 3.9s (index 0.0s), check 1.9s
+con-leche: stats: check pool: 1.938s wall, 3 workers, 27715 records, busy 5.772s (99.2%); tail 0.020s after the last start, 3 busy then, 0.024s worker-time in it (39.8%)
+con-leche: accepted 27715 declarations, 1 axioms justified by the solution $BUILD/receipt/files/solution.ndjson (34569 declarations accepted) (--verified)
+con-leche: axiom Noodle.stationary_noodle justified by the solution
+Challenge LEAN_PATH $BUILD/mathlib/.lake/packages/Cli/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/batteries/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/Qq/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/aesop/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/plausible/.lake/build/lib/lean:$BUILD/mathlib/.lake/build/lib/lean:$BUILD/lean/lib/lean
++ $BUILD/lean/bin/lean -j2 -o Challenge.olean Challenge.lean
++ $BUILD/export/.lake/build/bin/lean4export Challenge -- Noodle.stationary_noodle
+fd9ff1ef201dc8d19723cfe68c324393f89baa9318e874b4a811b6f29785574f $BUILD/receipt/files/wrong.ndjson
++ $BUILD/con-leche/.lake/build/bin/con-leche --verified --jobs=3 --compare $BUILD/receipt/files/wrong.ndjson $BUILD/receipt/files/solution.ndjson (expect type mismatch)
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 3.1s
+con-leche: stats: check pool: 3.193s wall, 3 workers, 34569 records, busy 9.567s (99.8%); tail 0.002s after the last start, 3 busy then, 0.000s worker-time in it (12.2%)
+con-leche: stats: phases: parse 4.0s (index 0.0s), check 1.8s
+con-leche: stats: check pool: 1.893s wall, 3 workers, 27715 records, busy 5.658s (99.6%); tail 0.006s after the last start, 3 busy then, 0.006s worker-time in it (29.7%)
+con-leche: invalid: axiom Noodle.stationary_noodle is not justified by the solution: the solution's Noodle.stationary_noodle has another type [at axiom Noodle.stationary_noodle, fold position 27714] (--verified) t=5.9s
+
++ $BUILD/con-leche/.lake/build/bin/con-leche --verified --jobs=3 --olean --search-path=$BUILD/mathlib/.lake/packages/Cli/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/batteries/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/Qq/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/aesop/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$BUILD/mathlib/.lake/packages/plausible/.lake/build/lib/lean:$BUILD/mathlib/.lake/build/lib/lean:$BUILD/recipe14/.lake/build/lib/lean:$BUILD/lean/lib/lean --constant=Noodle.stationary_noodle --constant=Noodle.original_matching --constant=Noodle.original_theta_zero --constant=Noodle.ae_extinction --constant=Noodle.theta_zero --constant=Noodle.original_probability --constant=Noodle.law_as_single_product --constant=Noodle.coin_mass --constant=Noodle.ae_unique --constant=Noodle.theta_iff_absence --constant=Noodle.dangling_iff_exit --constant=Noodle.dangling_local --constant=Noodle.q_antitone --constant=Noodle.q_limit --constant=Noodle.theta_inf --constant=Noodle.ModelChecks.original_exact_cylinders --constant=Noodle.ModelChecks.measurable_integer_event --constant=Noodle.ModelChecks.labeled_graph_extinction --constant=Noodle.ModelChecks.labeled_origin --constant=Noodle.ModelChecks.one_edge_per_row --constant=Noodle.ModelChecks.finite_labeled_edges --constant=Noodle.ModelChecks.parallel_probability --constant=Noodle.ModelChecks.global_probability_zero --constant=Noodle.ModelChecks.nonempty_infinite_event --constant=Noodle.ModelChecks.law_theta_eq --constant=Noodle.ModelChecks.all_coordinates_valid Noodle
+con-leche: stats: phases: parse 4.4s (index 0.0s), check 5.5s
+con-leche: stats: check pool: 4.696s wall, 3 workers, 34951 records, busy 14.071s (99.8%); tail 0.003s after the last start, 3 busy then, 0.002s worker-time in it (21.9%)
+con-leche: accepted 34951 declarations (--verified)
++ lake --no-ansi --packages=$BUILD/local-deps.json env $BUILD/lean4lean/.lake/build/bin/checkNoodle
+Lean4Lean replayed 34569 declarations for Noodle.stationary_noodle, including its proof.
+All requested comparisons and the negative control passed.
